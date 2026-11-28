@@ -1,9 +1,9 @@
 # ☕ Омбре (Ombre Coffee) — Сайт и система бронирования
 
-> Уютный лендинг кофейни с Telegram Mini App, защищенным бэкендом на Cloudflare Workers и собственной CRM-админкой для управления заявками.
+> Уютный лендинг кофейни с бронированием, защищённым бэкендом на Cloudflare Workers и собственной CRM-админкой. Telegram Mini App поддерживается при подключённом SDK.
 
 **Live Demo:** https://alphastatex.github.io/ombre-coffee/  
-**Админ-панель:** https://alphastatex.github.io/ombre-coffee/admin.html
+**Админ-панель:** https://alphastatex.github.io/ombre-coffee/admin/
 [![CI Tests](https://github.com/alphastatex/ombre-coffee/actions/workflows/ci.yml/badge.svg)](https://github.com/alphastatex/ombre-coffee/actions/workflows/ci.yml)
 
 ---
@@ -48,8 +48,8 @@
 - **Защита от спама:** Невидимая проверка Cloudflare Turnstile (Managed Challenge) перед отправкой.
 - Автоматическая маска для телефона.
 - Валидация полей перед отправкой.
-- **Telegram Mini App:** Автоподстановка имени, нативная кнопка `MainButton`, адаптация под тему пользователя.
-- **Обход блокировок:** Локальная копия Telegram SDK (не зависит от заблокированного `telegram.org`).
+- **Telegram Mini App:** определение окружения, адаптация темы и формы; `initData` валидируется воркером. SDK в текущую сборку не входит — для полноценного Mini App подключите локальный `telegram-web-apps.js` перед `main.js`.
+- **UI-полировка:** мобильный бургер с блокировкой скролла, SVG-логотип-зерно, параллакс зёрен вместо бегущей строки, blur-up hero и индикатор скролла.
 
 ### Для администратора (CRM-панель)
 
@@ -80,20 +80,30 @@
 ```text
 ombre-coffee/
 ├── index.html              # Разметка сайта
-├── admin.html              # CRM-админка (деплоится на GitHub Pages)
+├── admin/
+│   └── index.html          # CRM-админка (live: /admin/)
 ├── main.js                 # Логика фронтенда (бывший app.js)
-├── telegram-web-app.js     # Локальная копия SDK Telegram (обход блокировок)
 ├── styles.css              # Стили
 ├── utils.js                # Чистые функции (маска телефона)
+├── utils.test.js           # Юнит-тесты Vitest
+├── libs/                   # Локальные gsap.min.js и ScrollTrigger.min.js
 ├── tests/
-│   └── smoke.spec.js       # E2E-тесты Playwright
+│   └── smoke.spec.js       # 6 E2E-тестов Playwright
 ├── docs/                   # Скриншоты для README
 └── tg-ombre-proxy/         # Бэкенд (Cloudflare Worker)
-    ├── src/index.js        # Безопасный код воркера (API + Telegram + Turnstile)
-    ├── admin.html          # (Исходная версия админки, теперь в корне)
+    ├── src/index.js        # API + Telegram + Turnstile + KV
+    ├── admin.html          # Исходная версия админки (legacy)
     ├── .gitignore          # Игнорируем node_modules
     └── wrangler.toml       # Конфиг (KV биндинг)
 ```
+
+---
+
+## 🧪 Тесты
+
+- `npm test` — 7 юнит-тестов (`utils.test.js`, Vitest).
+- `npm run e2e` — 6 E2E-сценариев (`tests/smoke.spec.js`, Playwright).
+- CI: `.github/workflows/ci.yml`.
 
 ---
 
