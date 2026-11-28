@@ -1,6 +1,6 @@
 # ☕ Омбре (Ombre Coffee) — Сайт и система бронирования
 
-> Уютный лендинг кофейни с бронированием, защищённым бэкендом на Cloudflare Workers и собственной CRM-админкой. Telegram Mini App поддерживается при подключённом SDK.
+> Уютный лендинг кофейни с бронированием, защищённым бэкендом на Cloudflare Workers и собственной CRM-админкой. Telegram Mini App работает на локальной копии SDK.
 
 **Live Demo:** https://alphastatex.github.io/ombre-coffee/  
 **Админ-панель:** https://alphastatex.github.io/ombre-coffee/admin/
@@ -48,7 +48,7 @@
 - **Защита от спама:** Невидимая проверка Cloudflare Turnstile (Managed Challenge) перед отправкой.
 - Автоматическая маска для телефона.
 - Валидация полей перед отправкой.
-- **Telegram Mini App:** определение окружения, адаптация темы и формы; `initData` валидируется воркером. SDK в текущую сборку не входит — для полноценного Mini App подключите локальный `telegram-web-apps.js` перед `main.js`.
+- **Telegram Mini App:** локальная копия `telegram-web-apps.js` (обход блокировок `telegram.org`), автоподстановка имени, нативная кнопка `MainButton`, адаптация под тему; `initData` валидируется воркером.
 - **UI-полировка:** мобильный бургер с блокировкой скролла, SVG-логотип-зерно, параллакс зёрен вместо бегущей строки, blur-up hero и индикатор скролла.
 
 ### Для администратора (CRM-панель)
@@ -83,6 +83,7 @@ ombre-coffee/
 ├── admin/
 │   └── index.html          # CRM-админка (live: /admin/)
 ├── main.js                 # Логика фронтенда (бывший app.js)
+├── telegram-web-apps.js    # Локальная копия SDK Telegram (обход блокировок)
 ├── styles.css              # Стили
 ├── utils.js                # Чистые функции (маска телефона)
 ├── utils.test.js           # Юнит-тесты Vitest

@@ -74,9 +74,11 @@ if (IS_TG_APP) {
       nameInput.readOnly = true;
     }
     
-    tg.MainButton.setText('ОТПРАВИТЬ ЗАЯВКУ');
-    tg.MainButton.setTextColor('#ffffff');
-    tg.MainButton.setColor('#8b6f47');
+    tg.MainButton.setParams({
+      text: 'ОТПРАВИТЬ ЗАЯВКУ',
+      color: '#8b6f47',
+      text_color: '#ffffff'
+    });
     tg.MainButton.hide();
     tg.MainButton.onClick(() => {
       const submitBtn = /** @type {HTMLButtonElement | null} */ (document.querySelector('#bookingForm button[type="submit"]'));
